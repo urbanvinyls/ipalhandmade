@@ -34,6 +34,7 @@ Están en `.claude/skills/`. Úsalas siempre que encajen, aunque no las nombren:
 3. Prepara cada foto: `python preparar_foto.py RUTA_FOTO nombre-de-la-foto` (minúsculas, sin tildes, con guiones).
 4. Añade un bloque a `PRODUCTOS` copiando el formato de otro:
    - `slug`: dirección de la ficha, sin tildes. No lo cambies una vez publicada.
+   - `tipo`: su subapartado: `pulseras`, `collares`, `pendientes`, `chupeteros` o `bolsos` (lista `CATEGORIAS`). Colgantes y gargantillas van en `collares`. Un subapartado sin piezas no se publica; aparece solo al añadir la primera.
    - `fotos`: lista de `(nombre-de-la-foto, descripción)`. La primera es la principal.
    - `etiquetas`: unas tres, cortas, con los materiales reales.
    - `desc` y `como`: dos o tres frases cada uno, cálidas y sencillas, como las demás.
