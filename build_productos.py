@@ -60,6 +60,10 @@ PRODUCTOS = [
          etiquetas=['Cordón', 'Aro metálico', 'Cuentas plateadas'],
          desc='Un cordón negro que rodea el cuello y sostiene un aro metálico, acompañado de cuentas plateadas. Una pieza gráfica y minimalista, de contraste limpio.',
          como='El cordón negro se anuda alrededor del aro metálico y se completa con cuentas plateadas a cada lado. Su largo permite llevarla como gargantilla, ajustada al cuello, o más suelta.'),
+    dict(slug='chupetero-macrame', nombre='Nube', titulo='Chupetero de macramé con cuentas de madera',
+         fotos=[('chupetero-macrame-azul', 'Chupetero Nube de IPAL, de cordón de macramé con cuentas de madera azules y pinza de madera y metal, en su bolsa de regalo')],
+         etiquetas=['Cordón de macramé', 'Cuentas de madera', 'Pinza de madera y metal'],
+         desc='Un chupetero de cordón de macramé que gira sobre sí mismo, con cuentas de madera azules que asoman entre los nudos. Suave de color y lleno de textura, un detalle sencillo para acompañar los primeros meses. También se puede hacer en otros colores.'),
 ]
 
 e = lambda s: html.escape(s, quote=True)
@@ -193,11 +197,16 @@ def build_ficha(i, p):
             f'<button type="button" aria-pressed="{str(k == 0).lower()}" aria-label="Ver foto {k + 1}" data-src="/img/{f}.webp" data-alt="{e(a)}"><img src="/img/thumb/{f}.webp" alt="" width="88" height="88" loading="lazy"></button>'
             for k, (f, a) in enumerate(p['fotos'])) + '</div>'
     tags = ''.join(f'<li>{e(t)}</li>' for t in p['etiquetas'])
+    # 'como' es opcional: sin él, la ficha no lleva el apartado «Cómo se hace».
+    como = f'''
+        <h2>Cómo se hace</h2>
+        <p class="how">{e(p['como'])}</p>''' if p.get('como') else ''
+    busca = 'descripción y cómo se fabrica a mano' if como else 'y descripción'
     otros = [q for q in PRODUCTOS if q is not p]
     rel = [otros[(i + k) % len(otros)] for k in range(3)]
     rel_cards = ''.join(card(q, PRODUCTOS.index(q) + 1, k * .08) for k, q in enumerate(rel))
     page = head(f"{p['nombre']} · {p['titulo']} | IPAL Handmade Jewels", desc, url, f"{SITE}/img/{f0}.webp", ld,
-                f"Ficha de la pieza {p['nombre']} de IPAL, {p['titulo'].lower()}: foto grande, materiales, descripción y cómo se fabrica a mano, con un botón para pedirla por Instagram. Página de producto de una marca de joyas artesanales.")
+                f"Ficha de la pieza {p['nombre']} de IPAL, {p['titulo'].lower()}: foto grande, materiales{', ' if como else ' '}{busca}, con un botón para pedirla por Instagram. Página de producto de una marca de joyas artesanales.")
     page += f'''<main>
   <article class="wrap prod">
     <div class="gallery">
@@ -211,9 +220,7 @@ def build_ficha(i, p):
       <p class="desc rv" style="--dl:.18s">{e(p['desc'])}</p>
       <div class="rv" style="--dl:.24s">
         <h2>Materiales</h2>
-        <ul class="tags">{tags}</ul>
-        <h2>Cómo se hace</h2>
-        <p class="how">{e(p['como'])}</p>
+        <ul class="tags">{tags}</ul>{como}
       </div>
       <div class="order rv" style="--dl:.3s">
         <a class="btn" id="order" href="{ig}" target="_blank" rel="noopener" data-msg="{e(msg)}">Pide el tuyo <span>→</span></a>
