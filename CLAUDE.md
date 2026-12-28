@@ -11,6 +11,11 @@ Web de una marca de joyas artesanales: https://ipalhandmade.es. HTML, CSS y Java
 - No inventes materiales, precios, medidas ni plazos. Si falta un dato de una pieza, pregúntalo.
 - No cambies los textos de la portada sin que lo pidan: están aprobados por la marca.
 
+## Skills del proyecto
+
+Están en `.claude/skills/`. Úsalas siempre que encajen, aunque no las nombren:
+`nueva-pieza` (catálogo y fotos), `diseno-ipal` (aspecto y textos) y `seo-ipal` (Google).
+
 ## Archivos
 
 | Archivo | Qué es |

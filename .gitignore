@@ -8,6 +8,9 @@
 !/build_productos.py
 !/preparar_foto.py
 !/web/
+!/.claude/
+/.claude/*
+!/.claude/skills/
 
 # Nunca: claves, enlace local de Vercel, copias antiguas y originales
 .env*
