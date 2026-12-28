@@ -4,7 +4,7 @@ Web de una marca de joyas artesanales: https://ipalhandmade.es. HTML, CSS y Java
 
 ## Reglas importantes
 
-- **Todo lo que llega a la rama `main` se publica solo** en ipalhandmade.es, normalmente en un par de minutos.
+- **Todo lo que llega a la rama `main` se publica solo** en ipalhandmade.es, normalmente en un par de minutos. No publiques con `vercel deploy`: la web y GitHub dejarían de coincidir.
 - **Este repositorio es público.** Nunca subas claves, teléfonos, correos, direcciones, datos de clientes ni fotos originales sin procesar.
 - Antes de empezar, trae los últimos cambios (`git pull`): trabajan varias personas.
 - Trabaja en una rama y abre un pull request. Enseña el resultado y fusiona a `main` solo cuando la persona diga que sí.
