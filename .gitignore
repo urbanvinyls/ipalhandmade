@@ -1,0 +1,20 @@
+# Repositorio PÚBLICO: solo entra lo que está en esta lista.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CLAUDE.md
+!/requirements.txt
+!/build_productos.py
+!/preparar_foto.py
+!/web/
+
+# Nunca: claves, enlace local de Vercel, copias antiguas y originales
+.env*
+.vercel
+__pycache__/
+web/index.v1.html
+web/index.preseo.html
+web/img/*.jpg
+web/img/*.jpeg
+web/img/*.png
