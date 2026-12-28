@@ -79,6 +79,10 @@ header.menu-open .burger span:last-child{top:21px;transform:rotate(-45deg)}
 .cat-head{padding-top:132px;padding-bottom:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,80px);align-items:end}
 .cat-head h1{font-size:clamp(42px,6vw,76px)}
 .cat-head p{color:var(--soft);max-width:32em;margin:0}
+.cats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;height:auto}
+.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;font-size:15px;text-decoration:none;transition:border-color .35s,background .35s,color .35s}
+.cats a:hover{border-color:var(--ink)}
+.cats a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);padding-bottom:clamp(90px,12vw,160px)}
 .card{text-decoration:none;display:block}
 .card .ph{border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--paper2)}
